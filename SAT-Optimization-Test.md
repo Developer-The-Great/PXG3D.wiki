@@ -20,7 +20,8 @@ In my personal research, I have found two methods of face normal testing:
 
 ![](https://user-images.githubusercontent.com/37859544/79471121-7cc81a00-8002-11ea-8a23-a7f6b39a49d4.jpg)
 
-Figure 1.1 A visual demonstration on how finding the separating axis by projecting meshes to normals works.
+Figure 1.1 A visual demonstration on how to find the separating axis by projecting meshes to normals works. Taken
+from "Real-Time Collision Detection" by Chris Ericson.
 
 This method was mentioned in the book ["Real-Time Collision Detection"](https://www.amazon.com/Real-Time-Collision-Detection-Interactive-Technology/dp/1558607323), authored by Chris Ericson. It involves 
 doing the following: 
@@ -36,19 +37,25 @@ A separating axis is found if the sum of 'ra' and 'rb' is less than d.
 
 ![a presentation slide from the GDC conference talk "Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra"](https://user-images.githubusercontent.com/37859544/79470862-31ae0700-8002-11ea-917f-6d1bc34cb19a.jpg)
 
+Figure 1.2 a presentation slide from the GDC conference talk "Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra" by Dick Gregorius.
 
-This method, on the other hand, was mentioned in a GDC conference titled ["Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra"](https://gdcvault.com/play/1017646/Physics-for-Game-Programmers-The). It was also mentioned in a tutorial by Randy Gaul titled ["How to Create a Custom 2D Physics Engine: Oriented Rigid Bodies"] (https://gamedevelopment.tutsplus.com/tutorials/how-to-create-a-custom-2d-physics-engine-oriented-rigid-bodies--gamedev-8032) [2].
+This method, on the other hand, was mentioned in a GDC conference titled ["Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra"](https://gdcvault.com/play/1017646/Physics-for-Game-Programmers-The). It was also mentioned in a tutorial by Randy Gaul titled ["How to Create a Custom 2D Physics Engine: Oriented Rigid Bodies"](https://gamedevelopment.tutsplus.com/tutorials/how-to-create-a-custom-2d-physics-engine-oriented-rigid-bodies--gamedev-8032) [2].
 It involved doing the following:
 For each faces normal of polyhedron A, do the following [3]:
 1. Find d: the result of projecting the opposite direction of the normal to the furthest vertex in polyhedron B in the direction of the opposite direction of face the normal.
 2. A separating axis is found if d is bigger than zero.
 
 ### Implementation
-These methods can be found in the "PhysicsEngine" class in  PXG3D. Its implementation can be found under "PhysicsEngine.cpp" on line 348 - 417.
+These methods can be found in the "PhysicsEngine" class in  PXG3D. Its implementation can be found under "PhysicsEngine.cpp" on line 204 - 321.
 
+In the PXG, each GameObject has a PhysicsComponent. The Physics Component then stores the PhysicsColliders that 
+the GameObject has. 
+
+The PhysicsCollider is a base class for all colliders that will be implemented in the engine. For now, all
+polyhedra will be considered a ConvexCollider.
 
 ### Evaluation proposal: 
-### Implement SAT in PXG3D and comparing the time taken for 2 different methods of face normal separating axis tests.
+### Implement SAT in PXG3D and compare the FPS of 2 methods of face normal separation axis testing.
 
 
 ### Evaluation:

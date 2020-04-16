@@ -15,6 +15,8 @@ This method of doing broad phase collision detection is mentioned in ["Real-Time
 ### Implementation
 The implementation of this octree can be found in the "Physics Engine" class in PXG3D. Its implementation can be found under "PhysicsEngine.cpp" on line 204 - 321.
 
+The PhysicsEngine class has a function pointer called "OptimizeBroadPhase". Any optimizations towards the broad phase can be bound to the function pointer.
+
 
 ### Evaluation proposal
 ### Implement octree spatial partitioning and comparing the FPS between different amounts of polyhedra
@@ -47,7 +49,6 @@ mentioned in "Real-time collision detection" is to split the meshes according to
 
 
 ### Sources
-
 [1] Ericson, C. (2004). Real-time collision detection. CRC Press.
 
 [2] Gregory, J. (2018). Game engine architecture. crc Press.

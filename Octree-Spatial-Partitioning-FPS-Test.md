@@ -1,5 +1,7 @@
 # Octree Spatial Partitioning FPS Test
 
+![](https://user-images.githubusercontent.com/37859544/79506940-23c6a900-8037-11ea-8811-1d542ca9aec6.jpg)
+
 
 An octree can be defined as "an axis-aligned hierarchical partitioning of a volume of 3D world space"[1].
 In the context of collision detection, an octree can be used as a broad phase collision detection algorithm to 
@@ -36,7 +38,16 @@ to the fact that creating this octree does take time and it seems that when we h
 But we can also see from the graph that without the octree, there would be a significant frame rate drop as we start increasing the number of objects. Using the octree may have not helped in avoiding this drop, but it definitely helped in reducing the impact. This is clearly visible in the graph when we have 60 objects in the scene. With the octree, we were
 able to have 19.4 FPS. Without it, we would only have 3.1 FPS
 
+### Suggestions for further improvements
+
+An important improvement that can be made to this octree is mesh splitting for intersecting nodes. Currently, if 2 polyhedra occupy 2 nodes, each face of each of the polyhedra will be tested with each face of the polyhedra. A solution,
+mentioned in "Real-time collision detection" is to split the meshes according to which node it intersects with.
+
+
+### Sources
+
 [1] Ericson, C. (2004). Real-time collision detection. CRC Press.
+
 [2] Gregory, J. (2018). Game engine architecture. crc Press.
 
 

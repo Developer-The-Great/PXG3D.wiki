@@ -10,7 +10,7 @@ The intersecting test for polyhedra requires a significant amount of computation
 partitioning algorithms, we would be able to reduce the amount of intersecting test made.
 
 
-This method of doing broad phase collision detection is mentioned in ["Real-Time Collision Detection"](https://www.amazon.com/Real-Time-Collision-Detection-Interactive-Technology/dp/1558607323) by Chris Ericson. It is also discussed in the book ["Game-Engine-Architecture"][2](https://www.amazon.com/Game-Engine-Architecture-Jason-Gregory/dp/1568814135) by Jason Gregory.
+This method of doing broad phase collision detection is mentioned in ["Real-Time Collision Detection"](https://www.amazon.com/Real-Time-Collision-Detection-Interactive-Technology/dp/1558607323) by Chris Ericson. It is also discussed in the book ["Game-Engine-Architecture"](https://www.amazon.com/Game-Engine-Architecture-Jason-Gregory/dp/1568814135)[2] by Jason Gregory.
 
 ### Implementation
 The implementation of this octree can be found in the "Physics Engine" class in PXG3D. Its implementation can be found under "PhysicsEngine.cpp" on line 204 - 321.

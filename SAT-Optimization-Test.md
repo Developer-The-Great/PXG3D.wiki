@@ -76,8 +76,11 @@ The Results:
 
 Based on the results, we can see a significant decrease in the time taken to check the collisions when using the extreme point projection method. We can also see that the time taken to check these collisions were essentially halved. This does make sense due to the fact that for every face normal check, instead of calling GetSupportPoint() twice, we would only call it once using the extreme point projection method.
 
+### Further Improvements:
+Currently, the edge-edge test is performed with a brute force method. (Checking every edge of polyhedron A with every edge of polyhedron B. A method to optimize this using gauss maps was mentioned in the GDC talk mentioned before.
 
-Sources:
+
+### Sources:
 
 [1] Ericson, C. (2004). Real-time collision detection. CRC Press.
 

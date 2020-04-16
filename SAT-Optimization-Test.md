@@ -20,7 +20,9 @@ In my personal research, I have found two methods of face normal testing:
 
 ![](https://user-images.githubusercontent.com/37859544/79471121-7cc81a00-8002-11ea-8a23-a7f6b39a49d4.jpg)
 
-This method was mentioned in the book ["Real Time Collision Detection"](https://www.amazon.com/Real-Time-Collision-Detection-Interactive-Technology/dp/1558607323), authored by Chris Ericson. It involves 
+Figure 1.1 A visual demonstration on how finding the separating axis by projecting meshes to normals works.
+
+This method was mentioned in the book ["Real-Time Collision Detection"](https://www.amazon.com/Real-Time-Collision-Detection-Interactive-Technology/dp/1558607323), authored by Chris Ericson. It involves 
 doing the following: 
 
 For each faces normal of one of the polyhedrons being tested, we find the following variables:
@@ -34,9 +36,10 @@ A separating axis is found if the sum of 'ra' and 'rb' is less than d.
 
 ![a presentation slide from the GDC conference talk "Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra"](https://user-images.githubusercontent.com/37859544/79470862-31ae0700-8002-11ea-917f-6d1bc34cb19a.jpg)
 
-This method, on the other hand, was mentioned in a GDC conference titled ["Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra"](https://gdcvault.com/play/1017646/Physics-for-Game-Programmers-The). It was also mentioned in a tutorial by Randy Gaul titled ["How to Create a Custom 2D Physics Engine: Oriented Rigid Bodies"](https://gamedevelopment.tutsplus.com/tutorials/how-to-create-a-custom-2d-physics-engine-oriented-rigid-bodies--gamedev-8032).
+
+This method, on the other hand, was mentioned in a GDC conference titled ["Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra"](https://gdcvault.com/play/1017646/Physics-for-Game-Programmers-The). It was also mentioned in a tutorial by Randy Gaul titled ["How to Create a Custom 2D Physics Engine: Oriented Rigid Bodies"] (https://gamedevelopment.tutsplus.com/tutorials/how-to-create-a-custom-2d-physics-engine-oriented-rigid-bodies--gamedev-8032) [2].
 It involved doing the following:
-For each faces normal of polyhedron A, do the following:
+For each faces normal of polyhedron A, do the following [3]:
 1. Find d: the result of projecting the opposite direction of the normal to the furthest vertex in polyhedron B in the direction of the opposite direction of face the normal.
 2. A separating axis is found if d is bigger than zero.
 
@@ -56,13 +59,26 @@ Hypothesis: Before testing the performance of both of these methods, I assumed t
 
 Both methods involve iterating through all of the vertices of one of the polyhedra and checking its furthest vertex in a certain direction (This function would be further known as "GetSupportPoint()"). In **"Finding the separating axis by projecting meshes to normals"**, GetSupportPoint() would get called twice for every face normal. One for polyhedron A and one for polyhedron B. But in the case of **"separating axis by extreme point projection"**, GetSupportPoint() is only called once.
 
-To conclude the hypothesis, although both algorithms have a complexity of O(n) (Best case of O(1) and a worst-case of O(n)), where n is the number of face normals one polyhedron has, it should decrease the amount of time it takes to test
+To conclude my hypothesis, although both algorithms have a complexity of O(n) (Best case of O(1) and a worst-case of O(n)), where n is the number of face normals one polyhedron has, it should decrease the amount of time it takes to test
 one face normal.
 
 The Results:
-![](https://user-images.githubusercontent.com/37859544/79486224-ab4ff000-8016-11ea-9ac9-c160fb0daa1b.jpg)
 
-//Analysis
+![](https://user-images.githubusercontent.com/37859544/79486466-097cd300-8017-11ea-8267-8779c43b1352.jpg)
+
+
+Based on the results, we can see a significant decrease in the time taken to check the collisions when using the extreme point projection method. We can also see that the time taken to check these collisions were essentially halved. This does make sense due to the fact that for every face normal check, instead of calling GetSupportPoint() twice, we would only call it once using the extreme point projection method.
+
+
+Sources:
+
+[1] Ericson, C. (2004). Real-time collision detection. CRC Press.
+
+[2] Gaul, R. (2003). How to Create a Custom 2D Physics Engine: Oriented Rigid Bodies. Retrieved from https://gamedevelopment.tutsplus.com/tutorials/how-to-create-a-custom-2d-physics-engine-oriented-rigid-bodies--gamedev-8032
+
+[3] Gregorius, D. (2013).Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra.Retrieved from https://gdcvault.com/play/1017646/Physics-for-Game-Programmers-The
+
+
 
 
 

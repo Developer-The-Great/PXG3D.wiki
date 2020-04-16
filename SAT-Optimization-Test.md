@@ -48,7 +48,7 @@ For each faces normal of polyhedron A, do the following [3]:
 ### Implementation
 These methods can be found in the "PhysicsEngine" class in  PXG3D. Its implementation can be found under "PhysicsEngine.cpp" on line 204 - 321.
 
-In the PXG, each GameObject has a PhysicsComponent. The Physics Component then stores the PhysicsColliders that 
+In PXG3D, each GameObject has a PhysicsComponent. The Physics Component then stores the PhysicsColliders that 
 the GameObject has. 
 
 The PhysicsCollider is a base class for all colliders that will be implemented in the engine. For now, all

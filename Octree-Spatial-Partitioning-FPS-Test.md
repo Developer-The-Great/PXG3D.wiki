@@ -17,8 +17,10 @@ The implementation of this octree can be found in the "Physics Engine" class in 
 
 
 ### Evaluation proposal
-### Implement octree spatial partitioning and comparing the FPS between different amounts of polyhedra and 
-then comparing it with a brute force method.
+### Implement octree spatial partitioning and comparing the FPS between different amounts of polyhedra
+
+Note: in order to understand how much computation power is saved by using the octree, the FPS will also be compared to 
+the brute force method.
 
 ### Hypothesis:
 Using an octree will definitely save a lot of performance compared to not having the optimization at all.
